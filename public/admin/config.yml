@@ -2,7 +2,7 @@ backend:
   name: github
   repo: 000-website/new-seoul-indies-project # Replace with your actual GitHub username/repo
   branch: main
-  base_url: siauth.axeldevelops.workers.dev # Your Worker URL
+  base_url: https://www.siauth.axeldevelops.workers.dev # Your Worker URL
   auth_endpoint: auth # Points to your /auth route
 
 i18n:
