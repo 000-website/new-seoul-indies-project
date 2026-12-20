@@ -5,12 +5,17 @@ description: Control the world, not the hero. Spin the slots and beat the odds
 developer: Turtle Cream
 developerWebsite: https://turtle-cream.com/
 status: Released
-genre: Roguelike, Roguelite, Dungeon Crawler, Choices Matter
+genre: Roguelike
 cover: /images/uploads/rp7.jpg
 platforms:
   - PC
 teamSize: ""
-tags: []
+steam: https://store.steampowered.com/app/1334500/RP7_Spin_Your_Own_Encounter/
+tags:
+  - Roguelike
+  - Roguelite
+  - Dungeon Crawler
+  - Choices Matter
 draft: false
 media:
   - type: youtube

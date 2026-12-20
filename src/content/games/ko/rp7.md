@@ -4,7 +4,7 @@ description: 영웅 대신, 세계를 조종하세요. 슬롯을 돌려 운명�
 developer: Turtle Cream
 developerWebsite: https://turtle-cream.com/
 status: Released
-genre: 로그라이크, 로그라이트, 던전 크롤러, 선택의 중요성, RPG
+genre: 로그라이크
 cover: /images/uploads/rp7.jpg
 platforms: []
 engine: null
@@ -12,9 +12,14 @@ teamSize: ""
 website: null
 github: null
 itch: null
-steam: null
+steam: https://store.steampowered.com/app/1334500/RP7_Spin_Your_Own_Encounter/
 discord: null
-tags: []
+tags:
+  - 로그라이크
+  - 로그라이트
+  - 던전 크롤러
+  - 선택의 중요성
+  - RPG
 publishDate: null
 draft: false
 ---
