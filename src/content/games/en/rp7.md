@@ -7,8 +7,13 @@ developerWebsite: https://turtle-cream.com/
 status: Released
 genre: Roguelike, Roguelite, Dungeon Crawler, Choices Matter
 cover: /images/uploads/rp7.jpg
-platforms: []
+platforms:
+  - PC
+teamSize: ""
 tags: []
 draft: false
+media:
+  - type: youtube
+    id: nGes5RN9LzQ
 ---
 **RP7** is a roguelike where you don't control your hero. You manage their fate! Roll seven random encounter slots to build your character's journey, then re-roll any step to plan the perfect path ahead. One simple mechanic opens up endless RPG adventures. Battle monsters, collect gold, grow stronger, and find your missing pet frog! 🐸
