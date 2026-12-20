@@ -10,7 +10,7 @@ mapEmbedUrl: https://maps.app.goo.gl/ePnkmmF3uwkecJze7
 registrationUrl: https://www.meetup.com/seoul-indies/events/317701240/
 cover: /images/uploads/december2026.jpg
 ---
-Seoul Indies is a monthly game developer meetup. It's a supportive and casual space for independent devs to share work and meet collaborators.\
+Seoul Indies is a monthly game developer meetup. It's a supportive and casual space for independent devs to share work and meet collaborators.
 
 Everyone is welcome. It's a bilingual (Korean and English) event. So come, play some rad games, hang out, partake in a drinky poo.
 
