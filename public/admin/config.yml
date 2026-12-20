@@ -107,7 +107,7 @@ collections:
         widget: list
         required: false
         default: []
-        i18n: duplicate
+        i18n: true
 
       - label: Game Engine
         name: engine
@@ -128,12 +128,13 @@ collections:
         widget: list
         required: false
         default: []
-        i18n: duplicate
+        i18n: true
         summary: "{{fields.platform}}: {{fields.url}}"
         fields:
           - label: Platform
             name: platform
             widget: select
+            i18n: duplicate
             options:
               - game website
               - steam
@@ -144,6 +145,7 @@ collections:
           - label: URL
             name: url
             widget: string
+            i18n: duplicate
 
       - label: Tags
         name: tags
@@ -156,7 +158,7 @@ collections:
         name: media
         widget: list
         required: false
-        i18n: duplicate
+        i18n: true
         types:
           - name: image
             label: Image
@@ -169,6 +171,7 @@ collections:
               - label: Image Source
                 name: src
                 widget: image
+                i18n: duplicate
 
           - name: youtube
             label: YouTube Video
@@ -181,6 +184,7 @@ collections:
               - label: YouTube Video ID
                 name: id
                 widget: string
+                i18n: duplicate
 
       - label: Publish Date
         name: publishDate
@@ -307,11 +311,12 @@ collections:
         widget: list
         required: false
         default: []
-        i18n: duplicate
+        i18n: true
         fields:
           - label: Platform
             name: platform
             widget: select
+            i18n: duplicate
             options:
               - instagram
               - youtube
@@ -323,3 +328,4 @@ collections:
           - label: URL
             name: url
             widget: string
+            i18n: duplicate
