@@ -25,6 +25,7 @@ collections:
       - label: Title
         name: title
         widget: string
+        required: false
         i18n: true
 
       - label: Excerpt
@@ -50,6 +51,7 @@ collections:
       - label: Body
         name: body
         widget: markdown
+        required: false
         i18n: true
 
   - name: games
@@ -63,16 +65,19 @@ collections:
       - label: Title
         name: title
         widget: string
+        required: false
         i18n: true
 
       - label: Description
         name: description
         widget: text
+        required: false
         i18n: true
 
       - label: Developer
         name: developer
         widget: string
+        required: false
         i18n: duplicate
 
       - label: Developer Website
@@ -84,6 +89,7 @@ collections:
       - label: Status
         name: status
         widget: select
+        required: false
         options:
           - Prototype
           - In Development
@@ -94,6 +100,7 @@ collections:
       - label: Genre
         name: genre
         widget: string
+        required: false
         i18n: true
 
       - label: Cover Image
@@ -134,6 +141,7 @@ collections:
           - label: Platform
             name: platform
             widget: select
+            required: false
             i18n: duplicate
             options:
               - game website
@@ -145,6 +153,7 @@ collections:
           - label: URL
             name: url
             widget: string
+            required: false
             i18n: duplicate
 
       - label: Tags
@@ -171,6 +180,7 @@ collections:
               - label: Image Source
                 name: src
                 widget: image
+                required: false
                 i18n: duplicate
 
           - name: youtube
@@ -184,6 +194,7 @@ collections:
               - label: YouTube Video ID
                 name: id
                 widget: string
+                required: false
                 i18n: duplicate
 
       - label: Publish Date
@@ -204,6 +215,7 @@ collections:
       - label: Body
         name: body
         widget: markdown
+        required: false
         i18n: true
 
   - name: meetups
@@ -217,11 +229,13 @@ collections:
       - label: Title
         name: title
         widget: string
+        required: false
         i18n: true
 
       - label: Date
         name: date
         widget: datetime
+        required: false
         date_format: "YYYY-MM-DD"
         time_format: false
         i18n: duplicate
@@ -241,16 +255,19 @@ collections:
       - label: Fee
         name: fee
         widget: string
+        required: false
         i18n: true
 
       - label: Location Name
         name: location
         widget: string
+        required: false
         i18n: true
 
       - label: Address
         name: address
         widget: string
+        required: false
         i18n: duplicate
 
       - label: Map Embed URL
@@ -274,6 +291,7 @@ collections:
       - label: Body
         name: body
         widget: markdown
+        required: false
         i18n: true
 
   - name: friends
@@ -287,11 +305,13 @@ collections:
       - label: Name
         name: title
         widget: string
+        required: false
         i18n: true
 
       - label: Description
         name: description
         widget: text
+        required: false
         i18n: true
 
       - label: Image
@@ -316,6 +336,7 @@ collections:
           - label: Platform
             name: platform
             widget: select
+            required: false
             i18n: duplicate
             options:
               - instagram
@@ -328,4 +349,5 @@ collections:
           - label: URL
             name: url
             widget: string
+            required: false
             i18n: duplicate

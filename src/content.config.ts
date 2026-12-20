@@ -2,29 +2,20 @@ import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
 
-// Reusable schemas
-
-const requiredString = z.string().trim().min(1, "Field cannot be empty");
+// Reusable schemas (all optional / tolerant of blank Decap i18n stubs)
 
 const optionalString = z.preprocess((value) => {
-  if (typeof value !== "string") return value;
+  if (typeof value !== "string") return undefined;
   const trimmed = value.trim();
   return trimmed === "" ? undefined : trimmed;
 }, z.string().min(1).optional());
 
 const optionalUrl = z.preprocess((value) => {
-  if (typeof value !== "string") return value;
+  if (typeof value !== "string") return undefined;
   const url = value.trim();
   if (!url) return undefined;
   return /^https?:\/\//i.test(url) ? url : `https://${url}`;
 }, z.string().url().optional());
-
-const requiredUrl = z.preprocess((value) => {
-  if (typeof value !== "string") return value;
-  const url = value.trim();
-  if (!url) return value;
-  return /^https?:\/\//i.test(url) ? url : `https://${url}`;
-}, z.string().url());
 
 /**
  * Normalizes YYYY-MM-DD strings, ISO timestamps, or Date objects
@@ -37,7 +28,6 @@ const normalizeToUtcDate = (value: unknown) => {
     const trimmed = value.trim();
     if (!trimmed) return undefined;
 
-    // Match YYYY-MM-DD directly to lock UTC midnight without local timezone shifts
     const ymdMatch = /^(\d{4})-(\d{2})-(\d{2})/.exec(trimmed);
     if (ymdMatch) {
       const [, y, m, d] = ymdMatch;
@@ -51,10 +41,9 @@ const normalizeToUtcDate = (value: unknown) => {
     );
   }
 
-  return value;
+  return undefined;
 };
 
-const requiredUtcDate = z.preprocess(normalizeToUtcDate, z.date());
 const optionalUtcDate = z.preprocess(normalizeToUtcDate, z.date().optional());
 
 const optionalInt = z.preprocess((value) => {
@@ -83,7 +72,7 @@ const i18nGlob = (base: string) =>
 const posts = defineCollection({
   loader: i18nGlob("./src/content/posts"),
   schema: z.object({
-    title: requiredString,
+    title: optionalString,
     excerpt: optionalString,
     publishDate: optionalUtcDate,
     coverImage: optionalString,
@@ -101,20 +90,21 @@ const gameLinkPlatform = z.enum([
 ]);
 
 const gameLinkSchema = z.object({
-  platform: gameLinkPlatform,
-  url: requiredUrl,
+  platform: gameLinkPlatform.optional(),
+  url: optionalUrl,
 });
+
 const games = defineCollection({
   loader: i18nGlob("./src/content/games"),
   schema: z.object({
-    title: requiredString,
-    description: requiredString,
-    developer: requiredString,
+    title: optionalString,
+    description: optionalString,
+    developer: optionalString,
     developerWebsite: optionalUrl,
 
-    status: z.enum(["Prototype", "In Development", "Released"]),
+    status: z.enum(["Prototype", "In Development", "Released"]).optional(),
 
-    genre: requiredString,
+    genre: optionalString,
     cover: optionalString,
 
     platforms: stringList,
@@ -131,11 +121,11 @@ const games = defineCollection({
         z.discriminatedUnion("type", [
           z.object({
             type: z.literal("image"),
-            src: requiredString,
+            src: optionalString,
           }),
           z.object({
             type: z.literal("youtube"),
-            id: requiredString,
+            id: optionalString,
           }),
         ]),
       )
@@ -150,13 +140,13 @@ const games = defineCollection({
 const meetups = defineCollection({
   loader: i18nGlob("./src/content/meetups"),
   schema: z.object({
-    title: requiredString,
-    date: requiredUtcDate,
+    title: optionalString,
+    date: optionalUtcDate,
     startTime: optionalString,
     endTime: optionalString,
-    fee: requiredString,
-    location: requiredString,
-    address: requiredString,
+    fee: optionalString,
+    location: optionalString,
+    address: optionalString,
 
     mapEmbedUrl: optionalUrl,
     registrationUrl: optionalUrl,
@@ -169,24 +159,26 @@ const meetups = defineCollection({
 const friends = defineCollection({
   loader: i18nGlob("./src/content/friends"),
   schema: z.object({
-    title: requiredString,
-    description: requiredString,
+    title: optionalString,
+    description: optionalString,
     image: optionalString,
     website: optionalUrl,
 
     socials: z
       .array(
         z.object({
-          platform: z.enum([
-            "instagram",
-            "youtube",
-            "twitter",
-            "facebook",
-            "discord",
-            "tiktok",
-            "twitch",
-          ]),
-          url: requiredUrl,
+          platform: z
+            .enum([
+              "instagram",
+              "youtube",
+              "twitter",
+              "facebook",
+              "discord",
+              "tiktok",
+              "twitch",
+            ])
+            .optional(),
+          url: optionalUrl,
         }),
       )
       .default([]),
