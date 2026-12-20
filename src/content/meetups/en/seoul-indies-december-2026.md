@@ -20,7 +20,7 @@ We'll have a projector setup and you can apply to give a brief (max 5-10 minutes
 
 \[LOCATION]
 
-MapoGu Tojeong-ro 17-gil 11 2F "Enough lounge"
+MapoGu Tojeong-ro 17-gil 11 "Enough lounge"
 <http://dmaps.kr/29rm2>
 
 \[SCHEDULE]
