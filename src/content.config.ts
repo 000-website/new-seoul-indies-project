@@ -4,124 +4,159 @@ import { z } from "astro/zod";
 
 // Reusable schemas
 
+const requiredString = z.string().trim().min(1, "Field cannot be empty");
+
+const optionalString = z.preprocess((value) => {
+  if (typeof value !== "string") return value;
+  const trimmed = value.trim();
+  return trimmed === "" ? undefined : trimmed;
+}, z.string().min(1).optional());
+
 const optionalUrl = z.preprocess((value) => {
   if (typeof value !== "string") return value;
-
   const url = value.trim();
-
   if (!url) return undefined;
-
-  if (!/^https?:\/\//i.test(url)) {
-    return `https://${url}`;
-  }
-
-  return url;
+  return /^https?:\/\//i.test(url) ? url : `https://${url}`;
 }, z.string().url().optional());
 
 const requiredUrl = z.preprocess((value) => {
   if (typeof value !== "string") return value;
-
   const url = value.trim();
-
   if (!url) return value;
-
-  if (!/^https?:\/\//i.test(url)) {
-    return `https://${url}`;
-  }
-
-  return url;
+  return /^https?:\/\//i.test(url) ? url : `https://${url}`;
 }, z.string().url());
 
-const optionalString = z.string().optional().or(z.literal(""));
+/**
+ * Normalizes YYYY-MM-DD strings, ISO timestamps, or Date objects
+ * to UTC midnight (00:00:00.000Z) so en and ko entries never drift by a day.
+ */
+const normalizeToUtcDate = (value: unknown) => {
+  if (value === "" || value === null || value === undefined) return undefined;
 
-const optionalDate = z.preprocess(
-  (value) => (value === "" || value === null ? undefined : value),
-  z.coerce.date().optional(),
+  if (typeof value === "string") {
+    const trimmed = value.trim();
+    if (!trimmed) return undefined;
+
+    // Match YYYY-MM-DD directly to lock UTC midnight without local timezone shifts
+    const ymdMatch = /^(\d{4})-(\d{2})-(\d{2})/.exec(trimmed);
+    if (ymdMatch) {
+      const [, y, m, d] = ymdMatch;
+      return new Date(Date.UTC(Number(y), Number(m) - 1, Number(d)));
+    }
+  }
+
+  if (value instanceof Date && !Number.isNaN(value.getTime())) {
+    return new Date(
+      Date.UTC(value.getUTCFullYear(), value.getUTCMonth(), value.getUTCDate()),
+    );
+  }
+
+  return value;
+};
+
+const requiredUtcDate = z.preprocess(normalizeToUtcDate, z.date());
+const optionalUtcDate = z.preprocess(normalizeToUtcDate, z.date().optional());
+
+const optionalInt = z.preprocess((value) => {
+  if (value === "" || value === null || value === undefined) return undefined;
+  return value;
+}, z.coerce.number().int().min(1).optional());
+
+const stringList = z.preprocess(
+  (value) => {
+    if (!Array.isArray(value)) return [];
+    return value
+      .map((item) => (typeof item === "string" ? item.trim() : item))
+      .filter((item) => item !== "");
+  },
+  z.array(z.string().min(1)).default([]),
 );
 
-const optionalNumber = z.preprocess(
-  (value) => (value === "" || value === null ? undefined : value),
-  z.coerce.number().optional(),
-);
+// Shared glob options for multiple_folders i18n (en/* and ko/*)
+const i18nGlob = (base: string) =>
+  glob({
+    pattern: "**/*.{md,mdx,mdoc}",
+    base,
+  });
 
 // Posts
 const posts = defineCollection({
-  loader: glob({
-    pattern: "**/*.{md,mdx,mdoc}",
-    base: "./src/content/posts",
-  }),
+  loader: i18nGlob("./src/content/posts"),
   schema: z.object({
-    title: z.string(),
+    title: requiredString,
     excerpt: optionalString,
-    publishDate: optionalDate,
+    publishDate: optionalUtcDate,
     coverImage: optionalString,
   }),
 });
 
 // Games
+const gameLinkPlatform = z.enum([
+  "game website",
+  "steam",
+  "itch",
+  "epic",
+  "discord",
+  "github",
+]);
+
+const gameLinkSchema = z.object({
+  platform: gameLinkPlatform,
+  url: requiredUrl,
+});
 const games = defineCollection({
-  loader: glob({
-    pattern: "**/*.{md,mdx,mdoc}",
-    base: "./src/content/games",
-  }),
+  loader: i18nGlob("./src/content/games"),
   schema: z.object({
-    title: z.string(),
-    description: z.string(),
-    developer: z.string(),
+    title: requiredString,
+    description: requiredString,
+    developer: requiredString,
     developerWebsite: optionalUrl,
 
     status: z.enum(["Prototype", "In Development", "Released"]),
 
-    genre: z.string(),
+    genre: requiredString,
     cover: optionalString,
 
-    platforms: z.array(z.string()).default([]),
+    platforms: stringList,
 
     engine: optionalString,
-    teamSize: optionalNumber,
+    teamSize: optionalInt,
 
-    website: optionalUrl,
-    github: optionalUrl,
-    itch: optionalUrl,
-    steam: optionalUrl,
-    discord: optionalUrl,
+    links: z.array(gameLinkSchema).default([]),
 
-    tags: z.array(z.string()).default([]),
+    tags: stringList,
 
     media: z
       .array(
         z.discriminatedUnion("type", [
           z.object({
             type: z.literal("image"),
-            src: z.string(),
+            src: requiredString,
           }),
           z.object({
             type: z.literal("youtube"),
-            id: z.string(),
+            id: requiredString,
           }),
         ]),
       )
       .optional(),
 
-    publishDate: optionalDate,
-    draft: z.boolean().optional(),
+    publishDate: optionalUtcDate,
+    draft: z.boolean().default(false),
   }),
 });
 
 // Meetups
 const meetups = defineCollection({
-  loader: glob({
-    pattern: "**/*.{md,mdx,mdoc}",
-    base: "./src/content/meetups",
-  }),
+  loader: i18nGlob("./src/content/meetups"),
   schema: z.object({
-    title: z.string(),
-    date: z.coerce.date(),
+    title: requiredString,
+    date: requiredUtcDate,
     startTime: optionalString,
     endTime: optionalString,
-    fee: z.string(),
-    location: z.string(),
-    address: z.string(),
+    fee: requiredString,
+    location: requiredString,
+    address: requiredString,
 
     mapEmbedUrl: optionalUrl,
     registrationUrl: optionalUrl,
@@ -132,13 +167,10 @@ const meetups = defineCollection({
 
 // Friends
 const friends = defineCollection({
-  loader: glob({
-    pattern: "**/*.{md,mdx,mdoc}",
-    base: "./src/content/friends",
-  }),
+  loader: i18nGlob("./src/content/friends"),
   schema: z.object({
-    title: z.string(),
-    description: z.string(),
+    title: requiredString,
+    description: requiredString,
     image: optionalString,
     website: optionalUrl,
 

@@ -107,7 +107,7 @@ collections:
         widget: list
         required: false
         default: []
-        i18n: true
+        i18n: duplicate
 
       - label: Game Engine
         name: engine
@@ -123,35 +123,27 @@ collections:
         min: 1
         i18n: duplicate
 
-      - label: Game Website
-        name: website
-        widget: string
+      - label: Links
+        name: links
+        widget: list
         required: false
+        default: []
         i18n: duplicate
-
-      - label: GitHub
-        name: github
-        widget: string
-        required: false
-        i18n: duplicate
-
-      - label: itch.io
-        name: itch
-        widget: string
-        required: false
-        i18n: duplicate
-
-      - label: Steam
-        name: steam
-        widget: string
-        required: false
-        i18n: duplicate
-
-      - label: Discord
-        name: discord
-        widget: string
-        required: false
-        i18n: duplicate
+        summary: "{{fields.platform}}: {{fields.url}}"
+        fields:
+          - label: Platform
+            name: platform
+            widget: select
+            options:
+              - game website
+              - steam
+              - itch
+              - epic
+              - discord
+              - github
+          - label: URL
+            name: url
+            widget: string
 
       - label: Tags
         name: tags
@@ -159,6 +151,36 @@ collections:
         required: false
         default: []
         i18n: true
+
+      - label: Media Gallery
+        name: media
+        widget: list
+        required: false
+        i18n: duplicate
+        types:
+          - name: image
+            label: Image
+            widget: object
+            fields:
+              - label: Type
+                name: type
+                widget: hidden
+                default: image
+              - label: Image Source
+                name: src
+                widget: image
+
+          - name: youtube
+            label: YouTube Video
+            widget: object
+            fields:
+              - label: Type
+                name: type
+                widget: hidden
+                default: youtube
+              - label: YouTube Video ID
+                name: id
+                widget: string
 
       - label: Publish Date
         name: publishDate
@@ -174,36 +196,6 @@ collections:
         required: false
         default: false
         i18n: duplicate
-
-      - label: Media Gallery
-        name: media
-        widget: list
-        required: false
-        i18n: true
-        types:
-          - name: image
-            label: Image
-            widget: object
-            fields:
-              - label: Type
-                name: type
-                widget: hidden
-                default: image
-              - label: Image Source
-                name: src
-                widget: string
-
-          - name: youtube
-            label: YouTube Video
-            widget: object
-            fields:
-              - label: Type
-                name: type
-                widget: hidden
-                default: youtube
-              - label: YouTube Video ID
-                name: id
-                widget: string
 
       - label: Body
         name: body
@@ -300,7 +292,7 @@ collections:
 
       - label: Image
         name: image
-        widget: string
+        widget: image
         required: false
         i18n: duplicate
 
@@ -315,7 +307,7 @@ collections:
         widget: list
         required: false
         default: []
-        i18n: true
+        i18n: duplicate
         fields:
           - label: Platform
             name: platform
@@ -328,7 +320,6 @@ collections:
               - discord
               - tiktok
               - twitch
-
           - label: URL
             name: url
             widget: string
