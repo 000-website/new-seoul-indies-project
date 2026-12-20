@@ -12,7 +12,9 @@ interface Props {
 const { locale } = Astro.props;
 const t = translations[locale];
 
-const posts = filterByLocale(await getCollection("posts"), locale);
+const posts = filterByLocale(await getCollection("posts"), locale).filter(
+  (post) => post.data.title?.trim(),
+);
 
 const sortedPosts = [...posts].sort((a, b) => {
   const dateA = a.data.publishDate?.getTime() ?? 0;

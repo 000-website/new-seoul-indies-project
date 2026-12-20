@@ -12,7 +12,13 @@ interface Props {
 const { locale } = Astro.props;
 const t = translations[locale];
 
-const meetups = filterByLocale(await getCollection("meetups"), locale);
+const meetups = filterByLocale(await getCollection("meetups"), locale).filter(
+  (meetup) =>
+    meetup.data.title?.trim() &&
+    meetup.data.date &&
+    meetup.data.location?.trim() &&
+    meetup.data.address?.trim(),
+);
 
 const today = new Date();
 today.setHours(0, 0, 0, 0);
@@ -33,15 +39,15 @@ function getMeetupUrl(id: string) {
 
 function getMapSrc(meetup: CollectionEntry<"meetups">) {
   return (
-    meetup.data.mapEmbedUrl ??
+    meetup.data.mapEmbedUrl ||
     `https://maps.google.com/maps?q=${encodeURIComponent(
-      meetup.data.address,
+      meetup.data.address ?? "",
     )}&output=embed`
   );
 }
 
 function getMapLinks(meetup: CollectionEntry<"meetups">) {
-  const address = encodeURIComponent(meetup.data.address);
+  const address = encodeURIComponent(meetup.data.address ?? "");
 
   return {
     google: `https://www.google.com/maps/search/?api=1&query=${address}`,

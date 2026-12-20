@@ -12,7 +12,9 @@ interface Props {
 const { locale } = Astro.props;
 const t = translations[locale];
 
-const friends = filterByLocale(await getCollection("friends"), locale);
+const friends = filterByLocale(await getCollection("friends"), locale).filter(
+  (friend) => friend.data.title?.trim(),
+);
 ---
 
 <Layout title={t.friendsTitle}>
