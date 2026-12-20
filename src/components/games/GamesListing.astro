@@ -12,7 +12,9 @@ interface Props {
 const { locale } = Astro.props;
 const t = translations[locale];
 
-const games = filterByLocale(await getCollection("games"), locale);
+const games = filterByLocale(await getCollection("games"), locale).filter(
+  (game) => game.data.title?.trim(),
+);
 
 const sortedGames = [...games].sort((a, b) => {
   const dateA = a.data.publishDate?.getTime() ?? 0;
