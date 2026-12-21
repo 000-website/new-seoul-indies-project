@@ -23,6 +23,8 @@ tags:
 media:
   - type: youtube
     id: nGes5RN9LzQ
+  - type: image
+    src: /images/uploads/rp7.jpg
 draft: false
 ---
 
