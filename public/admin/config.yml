@@ -93,6 +93,7 @@ collections:
         options:
           - Prototype
           - In Development
+          - Early Access
           - Released
         default: Prototype
         i18n: duplicate

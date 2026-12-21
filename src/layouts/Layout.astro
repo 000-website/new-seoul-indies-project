@@ -4,6 +4,7 @@ import { Font } from "astro:assets";
 import { getRelativeLocaleUrl } from "astro:i18n";
 import { translations } from "../i18n/translations";
 import "../styles/global.css";
+import { socials } from "../i18n/socials";
 
 const locale = Astro.currentLocale ?? "en";
 const t = translations[locale === "ko" ? "ko" : "en"];
@@ -148,7 +149,7 @@ const friendsUrl = getRelativeLocaleUrl(locale, "friends");
       <div class="mb-4 flex items-center justify-center gap-5 text-black">
         <!-- Discord -->
         <a
-          href="https://discord.com/invite/Wg9a5zndkM"
+          href={socials.discord}
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Join our Discord"
@@ -165,7 +166,7 @@ const friendsUrl = getRelativeLocaleUrl(locale, "friends");
 
         <!-- X -->
         <a
-          href="https://x.com/seoulindies"
+          href={socials.x}
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Follow us on X"
@@ -181,7 +182,7 @@ const friendsUrl = getRelativeLocaleUrl(locale, "friends");
         </a>
         <!-- Bluesky -->
         <a
-          href="https://bsky.app/"
+          href={socials.bluesky}
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Follow us on Bluesky"
@@ -201,7 +202,7 @@ const friendsUrl = getRelativeLocaleUrl(locale, "friends");
 
         <!-- Facebook -->
         <a
-          href="https://www.facebook.com/seoulindies/"
+          href={socials.facebook}
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Follow us on Facebook"
@@ -217,7 +218,7 @@ const friendsUrl = getRelativeLocaleUrl(locale, "friends");
         </a>
         <!-- Instagram -->
         <a
-          href="https://instagram.com/"
+          href={socials.instagram}
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Follow us on Instagram"
@@ -242,7 +243,7 @@ const friendsUrl = getRelativeLocaleUrl(locale, "friends");
         </a>
 
         <a
-          href="https://www.meetup.com/seoul-indies/"
+          href={socials.meetup}
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Meetup"

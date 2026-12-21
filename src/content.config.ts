@@ -102,7 +102,9 @@ const games = defineCollection({
     developer: optionalString,
     developerWebsite: optionalUrl,
 
-    status: z.enum(["Prototype", "In Development", "Released"]).optional(),
+    status: z
+      .enum(["Prototype", "In Development", "Early Access", "Released"])
+      .optional(),
 
     genre: optionalString,
     cover: optionalString,
