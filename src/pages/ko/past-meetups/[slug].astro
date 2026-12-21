@@ -1,0 +1,24 @@
+---
+import { getCollection } from "astro:content";
+import PastMeetupDetail from "../../../components/past-meetups/PastMeetupDetail.astro";
+import {
+  filterByLocale,
+  getLocalizedSlug,
+} from "../../../utils/localizedRoutes";
+
+export async function getStaticPaths() {
+  const allMeetups = await getCollection("pastMeetups");
+  const meetups = filterByLocale(allMeetups, "ko");
+
+  return meetups.map((meetup) => ({
+    params: {
+      slug: getLocalizedSlug(meetup.id),
+    },
+    props: { meetup },
+  }));
+}
+
+const { meetup } = Astro.props;
+---
+
+<PastMeetupDetail meetup={meetup} locale="ko" />

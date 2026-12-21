@@ -1,0 +1,123 @@
+---
+import type { CollectionEntry } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+import { translations } from "../../i18n/translations";
+import { formatDate } from "../../utils/formatDate";
+import { getCollection } from "astro:content";
+
+interface Props {
+  meetup: CollectionEntry<"pastMeetups">;
+  locale: "en" | "ko";
+}
+
+const { meetup, locale } = Astro.props;
+const t = translations[locale];
+
+const meetupUrl = locale === "ko" ? "/ko/past-meetups/" : "/past-meetups/";
+
+// Resolve linked games from the games collection
+const allGames = await getCollection("games");
+
+const meetupGames = allGames.filter((game) => {
+  const gameParts = game.id.split("/");
+  const gameLocale = gameParts[0];
+  const gameSlug = gameParts.at(-1)?.replace(/\.(md|mdx|mdoc)$/, "");
+
+  return gameLocale === locale && meetup.data.games.includes(gameSlug ?? "");
+});
+---
+
+<Layout title={meetup.data.title}>
+  <main class="mx-auto max-w-4xl py-8">
+    <a
+      href={meetupUrl}
+      class="text-sm text-slate-500 no-underline transition-colors hover:text-slate-900"
+    >
+      &larr; {locale === "ko" ? "지난 모임" : "Past Meetups"}
+    </a>
+
+    <article class="mt-6">
+      <h1 class="mb-4 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl md:text-5xl">
+        {meetup.data.title}
+      </h1>
+
+      {meetup.data.date && (
+        <p class="mb-6 text-sm font-medium uppercase tracking-wider text-slate-500">
+          {formatDate(meetup.data.date, locale)}
+        </p>
+      )}
+
+      {meetup.data.description && (
+        <p class="mb-8 whitespace-pre-line text-[1.05rem] leading-8 text-slate-600">
+          {meetup.data.description}
+        </p>
+      )}
+
+      <!-- Meetup Images -->
+      {meetup.data.images.length > 0 && (
+        <section class="mb-12">
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            {meetup.data.images.map((image, index) => (
+              <div class="overflow-hidden bg-slate-100">
+                <img
+                  src={image}
+                  alt={`${meetup.data.title} - ${index + 1}`}
+                  loading="lazy"
+                  class="aspect-[16/10] h-full w-full object-cover transition-transform duration-300 hover:scale-105"
+                />
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <!-- Games -->
+      {meetupGames.length > 0 && (
+        <section class="mt-12">
+          <h2 class="mb-6 text-2xl font-bold tracking-tight text-slate-900">
+            {locale === "ko" ? "함께한 게임" : "Games We Played"}
+          </h2>
+
+          <div class="grid grid-cols-2 gap-4 sm:grid-cols-3">
+            {meetupGames.map((game) => {
+              const gameSlug = game.id
+                .split("/")
+                .at(-1)!
+                .replace(/\.(md|mdx|mdoc)$/, "");
+
+              return (
+                <a
+                  href={`${locale === "ko" ? "/ko" : ""}/games/${gameSlug}/`}
+                  class="group overflow-hidden rounded-xl border border-slate-200 bg-white no-underline transition-all hover:-translate-y-1 hover:shadow-md"
+                >
+                  {game.data.cover && (
+                    <div class="aspect-[16/10] overflow-hidden bg-slate-100">
+                      <img
+                        src={game.data.cover}
+                        alt={game.data.title ?? ""}
+                        loading="lazy"
+                        class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                      />
+                    </div>
+                  )}
+
+                  <div class="p-4">
+                    <h3 class="font-semibold text-slate-900">
+                      {game.data.title}
+                    </h3>
+
+                    {game.data.description && (
+                      <p class="mt-2 line-clamp-2 text-sm leading-relaxed text-slate-500">
+                        {game.data.description}
+                      </p>
+                    )}
+                  </div>
+                </a>
+              );
+            })}
+          </div>
+        </section>
+      )}
+    </article>
+  </main>
+</Layout>

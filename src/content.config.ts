@@ -80,17 +80,8 @@ const posts = defineCollection({
 });
 
 // Games
-const gameLinkPlatform = z.enum([
-  "game website",
-  "steam",
-  "itch",
-  "epic",
-  "discord",
-  "github",
-]);
-
 const gameLinkSchema = z.object({
-  platform: gameLinkPlatform.optional(),
+  platform: optionalString,
   url: optionalUrl,
 });
 
@@ -157,6 +148,20 @@ const meetups = defineCollection({
   }),
 });
 
+// Past Meetups
+const pastMeetups = defineCollection({
+  loader: i18nGlob("./src/content/past-meetups"),
+  schema: z.object({
+    title: optionalString,
+    description: optionalString,
+    date: optionalUtcDate,
+    images: stringList,
+
+    // References to existing games by slug
+    games: stringList,
+  }),
+});
+
 // Friends
 const friends = defineCollection({
   loader: i18nGlob("./src/content/friends"),
@@ -191,5 +196,6 @@ export const collections = {
   posts,
   games,
   meetups,
+  pastMeetups,
   friends,
 };
