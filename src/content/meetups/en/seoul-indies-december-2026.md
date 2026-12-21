@@ -6,7 +6,7 @@ endTime: 11:00
 fee: 10,000 KRW
 location: Enough Lounge
 address: 서울 마포구 토정로17길 11
-mapEmbedUrl: ""
+mapEmbedUrl: https://maps.app.goo.gl/ePnkmmF3uwkecJze7
 registrationUrl: https://www.meetup.com/seoul-indies/events/317701240/
 cover: /images/uploads/december2026.jpg
 ---
@@ -14,7 +14,7 @@ Seoul Indies is a monthly game developer meetup. It's a supportive and casual sp
 
 Everyone is welcome. It's a bilingual (Korean and English) event. So come, play some rad games, hang out, partake in a drinky poo.
 
-### \[PRESENTATION]
+\[PRESENTATION]
 
 We'll have a projector setup and you can apply to give a brief (max 5-10 minutes) demo of your game. Apply here: [Google Form](https://docs.google.com/forms/d/e/1FAIpQLSepwsC66nsFUMY1BfPJ6oB5AIPn-GwLLpIrwbP8A137SnsMMg/viewform?usp=sharing&ouid=110912771621298720453)
 
