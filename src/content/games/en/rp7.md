@@ -24,7 +24,9 @@ media:
   - type: youtube
     id: nGes5RN9LzQ
   - type: image
-    src: /images/uploads/rp7.jpg
+    src: /images/uploads/basicgameplay.gif
+  - type: image
+    src: /images/uploads/inn_bed.gif
 draft: false
 ---
 
