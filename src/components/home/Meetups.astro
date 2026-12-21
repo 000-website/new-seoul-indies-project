@@ -12,12 +12,23 @@ interface Props {
 const { locale } = Astro.props;
 const t = translations[locale];
 
+type CompleteMeetup = CollectionEntry<"meetups"> & {
+  data: CollectionEntry<"meetups">["data"] & {
+    title: string;
+    date: Date;
+    location: string;
+    address: string;
+  };
+};
+
 const meetups = filterByLocale(await getCollection("meetups"), locale).filter(
-  (meetup) =>
-    meetup.data.title?.trim() &&
-    meetup.data.date &&
-    meetup.data.location?.trim() &&
-    meetup.data.address?.trim(),
+  (meetup): meetup is CompleteMeetup =>
+    Boolean(
+      meetup.data.title?.trim() &&
+      meetup.data.date &&
+      meetup.data.location?.trim() &&
+      meetup.data.address?.trim(),
+    ),
 );
 
 const today = new Date();
@@ -37,20 +48,32 @@ function getMeetupUrl(id: string) {
   return getLocalizedUrl(id, locale, "meetups");
 }
 
-function getMapSrc(meetup: CollectionEntry<"meetups">) {
-  return (
-    meetup.data.mapEmbedUrl ||
-    `https://maps.google.com/maps?q=${encodeURIComponent(
-      meetup.data.address ?? "",
-    )}&output=embed`
+function isEmbeddableMapUrl(url: string | undefined): url is string {
+  return Boolean(
+    url && (url.includes("/maps/embed") || url.includes("output=embed")),
   );
 }
 
-function getMapLinks(meetup: CollectionEntry<"meetups">) {
-  const address = encodeURIComponent(meetup.data.address ?? "");
+function getMapSrc(meetup: CompleteMeetup) {
+  const rawMapUrl = meetup.data.mapEmbedUrl?.trim();
+  if (isEmbeddableMapUrl(rawMapUrl)) {
+    return rawMapUrl;
+  }
+
+  return `https://maps.google.com/maps?q=${encodeURIComponent(
+    meetup.data.address,
+  )}&output=embed`;
+}
+
+function getMapLinks(meetup: CompleteMeetup) {
+  const rawMapUrl = meetup.data.mapEmbedUrl?.trim();
+  const address = encodeURIComponent(meetup.data.address);
 
   return {
-    google: `https://www.google.com/maps/search/?api=1&query=${address}`,
+    google:
+      rawMapUrl && !isEmbeddableMapUrl(rawMapUrl)
+        ? rawMapUrl
+        : `https://www.google.com/maps/search/?api=1&query=${address}`,
     kakao: `https://map.kakao.com/link/search/${address}`,
     naver: `https://map.naver.com/p/search/${address}`,
   };
@@ -66,7 +89,7 @@ function getMapLinks(meetup: CollectionEntry<"meetups">) {
     <div class="group mb-10 grid overflow-hidden border border-slate-700 transition hover:border-slate-500 sm:grid-cols-5">
       <!-- Map preview -->
       <div class="order-2 flex min-w-0 flex-col items-center overflow-hidden sm:order-2 sm:col-span-2">
-        <div class="pt-6 pb-2">
+        <div class="w-full pt-6 pb-2">
           <iframe
             src={getMapSrc(nextMeetup)}
             title={`Map showing ${nextMeetup.data.location}`}
@@ -109,10 +132,12 @@ function getMapLinks(meetup: CollectionEntry<"meetups">) {
 
         <p class="mb-1 text-sm">{nextMeetup.data.location}</p>
 
-        <p class="mb-6 text-sm">
-          <span class="font-semibold">{t.meetupEntry}</span>{" "}
-          {nextMeetup.data.fee}
-        </p>
+        {nextMeetup.data.fee && (
+          <p class="mb-6 text-sm">
+            <span class="font-semibold">{t.meetupEntry}</span>{" "}
+            {nextMeetup.data.fee}
+          </p>
+        )}
 
         <a
           href={getMeetupUrl(nextMeetup.id)}
