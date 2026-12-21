@@ -3,7 +3,7 @@ title: RP7
 description: 영웅 대신, 세계를 조종하세요. 슬롯을 돌려 운명을 결정짓는 RPG 어드벤처!
 developer: Turtle Cream
 developerWebsite: https://turtle-cream.com/
-status: Released
+status: Early Access
 genre: 로그라이크
 cover: /images/uploads/rp7.jpg
 platforms:
