@@ -6,7 +6,7 @@ endTime: 11:00
 fee: 10,000 KRW
 location: Enough Lounge
 address: 서울 마포구 토정로17길 11
-mapEmbedUrl: https://maps.app.goo.gl/ePnkmmF3uwkecJze7
+mapEmbedUrl: ""
 registrationUrl: https://www.meetup.com/seoul-indies/events/317701240/
 cover: /images/uploads/december2026.jpg
 ---
