@@ -24,4 +24,5 @@ media:
     id: nGes5RN9LzQ
 draft: false
 ---
+
 **RP7** is a roguelike where you don't control your hero. You manage their fate! Roll seven random encounter slots to build your character's journey, then re-roll any step to plan the perfect path ahead. One simple mechanic opens up endless RPG adventures. Battle monsters, collect gold, grow stronger, and find your missing pet frog! 🐸
