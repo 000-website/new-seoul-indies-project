@@ -319,7 +319,6 @@ collections:
         name: images
         widget: list
         required: false
-        i18n: duplicate
         field:
           label: Image
           name: image
@@ -336,7 +335,6 @@ collections:
         value_field: "{{slug}}"
         multiple: true
         required: false
-        i18n: duplicate
         hint: Select existing games from your games collection.
 
   - name: friends
