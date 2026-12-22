@@ -4,7 +4,7 @@ description: Control the world, not the hero. Spin the slots and beat the odds
   in this RPG adventure!
 developer: Turtle Cream
 developerWebsite: https://turtle-cream.com/
-status: Released
+status: Early Access
 genre: Roguelike
 cover: /images/uploads/rp7.jpg
 platforms:
@@ -14,6 +14,7 @@ links:
     url: https://turtle-cream.com/games/rp7
   - platform: steam
     url: https://store.steampowered.com/app/1334500/RP7_Spin_Your_Own_Encounter/
+  - {}
 tags:
   - Roguelike
   - Roguelite
@@ -22,6 +23,10 @@ tags:
 media:
   - type: youtube
     id: nGes5RN9LzQ
+  - type: image
+    src: /images/uploads/basicgameplay.gif
+  - type: image
+    src: /images/uploads/inn_bed.gif
 draft: false
 ---
 
