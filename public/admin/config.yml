@@ -319,7 +319,7 @@ collections:
         name: images
         widget: list
         required: false
-        i18n: duplicate
+        i18n: true
         field:
           label: Image
           name: image
@@ -336,7 +336,7 @@ collections:
         value_field: "{{slug}}"
         multiple: true
         required: false
-        i18n: duplicate
+        i18n: true
 
   - name: friends
     label: Friends & Communities
