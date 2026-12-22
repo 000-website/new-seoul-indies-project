@@ -299,10 +299,12 @@ collections:
       - label: Title
         name: title
         widget: string
+        i18n: true
 
       - label: Description
         name: description
         widget: markdown
+        i18n: true
 
       - label: Date
         name: date
@@ -311,11 +313,13 @@ collections:
         time_format: false
         format: "YYYY-MM-DD"
         required: false
+        i18n: duplicate
 
       - label: Images
         name: images
         widget: list
         required: false
+        i18n: duplicate
         field:
           label: Image
           name: image
@@ -332,6 +336,7 @@ collections:
         value_field: "{{slug}}"
         multiple: true
         required: false
+        i18n: duplicate
         hint: Select existing games from your games collection.
 
   - name: friends
