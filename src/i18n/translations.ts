@@ -15,6 +15,9 @@ export const translations = {
     //meetup-listing ------------------
     meetupTitle: "Upcoming Meetups",
     meetupPrevious: "Previous Meetups",
+    meetupPreviousDesc:
+      "Explore memories, photos, and games from our previous meetups.",
+    meetupPrevView: "View meetup",
     meetupEntry: "Entry:",
     meetupDetails: "Meetup details",
     meetupNoUpcoming: "No upcoming meetups announced yet",
@@ -22,8 +25,7 @@ export const translations = {
       "Check back soon for our next community gathering!",
     meetupScroll: "Scroll to explore →",
     meetupView: "View meetup",
-    meetupNoPrevious:
-      "Previous meetups will appear here after our first event.",
+    meetupNoPrevious: "Previous meetups will appear here after the event.",
     //meetup-detail ------------------
     meetupBack: "Back to home",
     meetupDate: "Date",
@@ -35,6 +37,8 @@ export const translations = {
     meetupOpenMaps: "Open in Google Maps",
     meetupMapTitle: "Map showing",
     homeUrl: "/",
+    //meetup-detail ------------------
+    meetupPrevGames: "Games",
     //latest-games ------------------
     latGamesT1: "Games from Korea",
     latGamesT2: "The newest games from our community",
@@ -128,6 +132,9 @@ export const translations = {
     //meetup-listing ------------------
     meetupTitle: "다가오는 모임",
     meetupPrevious: "지난 모임",
+    meetupPreviousDesc:
+      "Explore memories, photos, and games from our previous meetups.",
+    meetupPrevView: "View meetup",
     meetupEntry: "참가비:",
     meetupDetails: "모임 자세히 보기",
     meetupNoUpcoming: "아직 예정된 모임이 없습니다",
@@ -146,6 +153,8 @@ export const translations = {
     meetupOpenMaps: "Google 지도에서 열기",
     meetupMapTitle: "지도 위치:",
     homeUrl: "/ko/",
+    //meetup-detail ------------------
+    meetupPrevGames: "게임",
     //latest-games ------------------
     latGamesT1: "한국에서 만든 게임",
     latGamesT2: "우리 커뮤니티의 새로운 게임들",

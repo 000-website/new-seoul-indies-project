@@ -51,7 +51,7 @@ const sortedGames = [...games].sort((a, b) => {
     <div id="games-grid" class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
       {sortedGames.map((game, index) => (
         <article
-          class="game-card group overflow-hidden border border-gray-200 bg-white transition"
+          class="group overflow-hidden border border-slate-200 transition hover:border-slate-400"
           data-title={game.data.title}
           data-description={game.data.description ?? ""}
           data-developer={game.data.developer ?? ""}
@@ -69,7 +69,7 @@ const sortedGames = [...games].sort((a, b) => {
                 src={game.data.cover}
                 alt={`${game.data.title} cover`}
                 loading="lazy"
-                class="aspect-video w-full object-cover"
+                class="aspect-video w-full object-cover transition-transform duration-300 group-hover:scale-105"
               />
             )}
 

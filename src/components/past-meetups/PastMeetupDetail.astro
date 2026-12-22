@@ -33,7 +33,7 @@ const meetupGames = allGames.filter((game) => {
       href={meetupUrl}
       class="text-sm text-slate-500 no-underline transition-colors hover:text-slate-900"
     >
-      &larr; {locale === "ko" ? "지난 모임" : "Past Meetups"}
+      &larr; {t.meetupPrevious}
     </a>
 
     <article class="mt-6">
@@ -75,7 +75,7 @@ const meetupGames = allGames.filter((game) => {
       {meetupGames.length > 0 && (
         <section class="mt-12">
           <h2 class="mb-6 text-2xl font-bold tracking-tight text-slate-900">
-            {locale === "ko" ? "함께한 게임" : "Games We Played"}
+            {t.meetupPrevGames}
           </h2>
 
           <div class="grid grid-cols-2 gap-4 sm:grid-cols-3">
@@ -88,7 +88,7 @@ const meetupGames = allGames.filter((game) => {
               return (
                 <a
                   href={`${locale === "ko" ? "/ko" : ""}/games/${gameSlug}/`}
-                  class="group overflow-hidden rounded-xl border border-slate-200 bg-white no-underline transition-all hover:-translate-y-1 hover:shadow-md"
+                  class="group overflow-hidden border border-slate-200 transition hover:border-slate-400"
                 >
                   {game.data.cover && (
                     <div class="aspect-[16/10] overflow-hidden bg-slate-100">
@@ -101,13 +101,19 @@ const meetupGames = allGames.filter((game) => {
                     </div>
                   )}
 
-                  <div class="p-4">
-                    <h3 class="font-semibold text-slate-900">
+                  <div class="p-5">
+                    <h3 class="mb-2 text-xl font-semibold tracking-tight">
                       {game.data.title}
                     </h3>
 
+                    {game.data.developer && (
+                      <p class="mb-3 text-sm font-medium text-slate-500">
+                        {t.latGamesBy} {game.data.developer}
+                      </p>
+                    )}
+
                     {game.data.description && (
-                      <p class="mt-2 line-clamp-2 text-sm leading-relaxed text-slate-500">
+                      <p class="line-clamp-2 text-sm leading-6 text-slate-600">
                         {game.data.description}
                       </p>
                     )}

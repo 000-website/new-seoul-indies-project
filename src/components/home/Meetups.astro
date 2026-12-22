@@ -46,22 +46,10 @@ function getMeetupUrl(id: string) {
 }
 
 // Past Meetups
-type CompletePastMeetup = CollectionEntry<"pastMeetups"> & {
-  data: CollectionEntry<"pastMeetups">["data"] & {
-    title: string;
-    date: Date;
-  };
-};
-
-const pastMeetups = filterByLocale(
-  await getCollection("pastMeetups"),
-  locale,
-).filter((meetup): meetup is CompletePastMeetup =>
-  Boolean(meetup.data.title?.trim() && meetup.data.date),
-);
+const pastMeetups = filterByLocale(await getCollection("pastMeetups"), locale);
 
 const sortedPastMeetups = [...pastMeetups].sort(
-  (a, b) => b.data.date.getTime() - a.data.date.getTime(),
+  (a, b) => (b.data.date?.getTime() ?? 0) - (a.data.date?.getTime() ?? 0),
 );
 
 function getPastMeetupUrl(id: string) {
@@ -180,15 +168,9 @@ function getMapLinks(meetup: CompleteMeetup) {
 
   <!-- Past Meetups -->
   <div class="mb-6">
-    <h4 class="text-2xl font-bold sm:text-3xl">
-      {locale === "ko" ? "지난 모임" : "Past Meetups"}
-    </h4>
+    <h4 class="text-2xl font-bold sm:text-3xl">{t.meetupPrevious}</h4>
 
-    <p class="mt-2 text-sm text-slate-400">
-      {locale === "ko"
-        ? "지난 모임의 추억과 함께했던 게임들을 만나보세요."
-        : "Explore memories, photos, and games from our previous meetups."}
-    </p>
+    <p class="mt-2 text-sm text-slate-400">{t.meetupPreviousDesc}</p>
   </div>
 
   {sortedPastMeetups.length > 0 ? (
@@ -233,15 +215,8 @@ function getMapLinks(meetup: CompleteMeetup) {
             )}
 
             <div class="mt-5 flex items-center justify-between">
-              {meetup.data.games.length > 0 && (
-                <span class="text-xs text-slate-500">
-                  {meetup.data.games.length}{" "}
-                  {locale === "ko" ? "개의 게임" : "games"}
-                </span>
-              )}
-
               <span class="ml-auto text-sm font-semibold">
-                {locale === "ko" ? "자세히 보기" : "View meetup"}
+                {t.meetupPrevView}
                 <span aria-hidden="true"> →</span>
               </span>
             </div>
@@ -250,10 +225,6 @@ function getMapLinks(meetup: CompleteMeetup) {
       ))}
     </div>
   ) : (
-    <p class="text-sm italic text-slate-500">
-      {locale === "ko"
-        ? "아직 등록된 지난 모임이 없습니다."
-        : "No past meetups yet."}
-    </p>
+    <p class="text-sm italic text-slate-500">{t.meetupNoPrevious}</p>
   )}
 </section>
